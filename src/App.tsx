@@ -84,7 +84,7 @@ const App = () => {
           <Plus size={30} />
         </button>
         <h2 className="text-2xl font-semibold mt-6">Products</h2>
-        <div className="grid grid-col-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+        <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
           {products.map((val) => (
             <ProductCard key={val.id} {...val} />
           ))}

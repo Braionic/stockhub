@@ -1,21 +1,26 @@
-export const clalculateStock = (stock: number) => {
+export type productStatus = "Out-of-stock" | "Low-stock" | "In-stock";
+
+export const calculateStock = (stock: number): productStatus => {
   if (stock <= 0) {
-    return "Out of stock";
+    return "Out-of-stock";
   } else if (stock <= 5) {
-    return "Low stock";
+    return "Low-stock";
   } else {
-    return "In stock";
+    return "In-stock";
   }
 };
 
 export const formatPrice = (price: number) => {
   if (isNaN(price)) {
-    return;
+    return price;
   }
-  return Intl.NumberFormat("en-ng", {
+
+  const currencyFormater =  new Intl.NumberFormat("en-ng", {
     style: "currency",
     currency: "NGN",
     maximumFractionDigits: 0,
     minimumFractionDigits: 0,
-  }).format(price);
+  })
+
+  return currencyFormater.format(price)
 };

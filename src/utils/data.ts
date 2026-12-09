@@ -20,7 +20,7 @@ export const products: Product[] = [
   },
   {
     id: 2,
-    name: "Smart Watch",
+    name: "An amaxing Smart Watch you will love",
     category: "Electronics",
     price: 32000,
     oldPrice: 40000,
