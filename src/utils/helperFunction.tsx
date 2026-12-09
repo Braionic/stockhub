@@ -9,6 +9,9 @@ export const clalculateStock = (stock: number) => {
 };
 
 export const formatPrice = (price: number) => {
+  if (isNaN(price)) {
+    return;
+  }
   return Intl.NumberFormat("en-ng", {
     style: "currency",
     currency: "NGN",

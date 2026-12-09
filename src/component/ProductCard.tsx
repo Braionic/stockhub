@@ -16,7 +16,7 @@ const ProductCard = ({
     <div className="w-full max-w-sm rounded-xl mx-auto border border-gray-200 shadow-lg overflow-hidden">
       <img
         src={image}
-        alt="headphone"
+        alt={name}
         className="object-cover aspect-4/3 rounded-lg"
       />
       <div className="p-3 bg-white border-t border-gray-200">
@@ -29,7 +29,7 @@ const ProductCard = ({
         <p className="text-xs text-gray-400 mt-2">{category}</p>
         <div className="flex items-center justify-start gap-3 mt-2">
           <p className="font-semibold">{formatPrice(price)}</p>
-          <span className="text-gray-400 text-sm line-through">{formatPrice(price)}</span>
+          <span className="text-gray-400 text-sm line-through">{oldPrice}</span>
         </div>
         <div className="flex items-center justify-between border-t border-t-gray-200 my-4 py-3">
           <p className="text-sm text-gray-400">{stock} units left</p>{" "}
