@@ -15,7 +15,7 @@ export const products: Product[] = [
     category: "Electronics",
     price: 45000,
     oldPrice: 55000,
-    image: "../../public/headphone.jpeg",
+    image: "/headphone.jpeg",
     stock: 24,
   },
   {

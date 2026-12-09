@@ -13,7 +13,7 @@ const ProductCard = ({
   image,
 }: Product) => {
   return (
-    <div className="w-full max-w-sm rounded-xl mx-auto border border-gray-200 shadow-lg overflow-hidden">
+    <div className="w-full max-w-sm rounded-xl mx-auto border bg-white border-gray-200 shadow-lg overflow-hidden">
       <img
         src={image}
         alt={name}
