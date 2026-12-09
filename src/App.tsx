@@ -82,10 +82,8 @@ const App = () => {
         <button className="fixed flex right-6 bottom-6 p-5 bg-green-500 text-white rounded-full items-center justify-center hover:bg-green-700">
           <Plus size={30} />
         </button>
-        <h2 className="text-2xl font-semibold mt-6">
-          Products
-        </h2>
-        <div className="grid grid-col-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+        <h2 className="text-2xl font-semibold mt-6">Products</h2>
+        <div className="grid grid-col-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
           {products.map((val) => (
             <ProductCard key={val.id} {...val} />
           ))}
