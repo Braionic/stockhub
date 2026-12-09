@@ -15,7 +15,7 @@ export const products: Product[] = [
     category: "Electronics",
     price: 45000,
     oldPrice: 55000,
-    image: "/headphones.jpg",
+    image: "../../public/headphone.jpeg",
     stock: 24,
   },
   {
@@ -24,7 +24,7 @@ export const products: Product[] = [
     category: "Electronics",
     price: 32000,
     oldPrice: 40000,
-    image: "/watch.jpg",
+    image: "/images2.jpeg",
     stock: 3,
   },
   {
@@ -32,7 +32,7 @@ export const products: Product[] = [
     name: "Bluetooth Speaker",
     category: "Electronics",
     price: 18000,
-    image: "/speaker.jpg",
+    image: "/speaker.jpeg",
     stock: 0,
   },
   {
@@ -40,7 +40,7 @@ export const products: Product[] = [
     name: "Laptop Backpack",
     category: "Accessories",
     price: 25000,
-    image: "/backpack.jpg",
+    image: "/bag2.jpeg",
     stock: 15,
   },
 ];
