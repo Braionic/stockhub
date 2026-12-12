@@ -1,11 +1,17 @@
-import React, { useState } from "react";
+import type { ChangeEvent } from "react";
 import { stockOptions } from "../utils/data";
 
-const ProductSearchInput = () => {
-  const [search, setSearch] = useState("");
-
-  const [stockFilter, setStockFilter] = useState("all");
-
+const ProductSearchInput = ({
+  search,
+  handleSearch,
+  stockFilter,
+  handleStockSelect,
+}: {
+  search: string;
+  handleSearch: (e: ChangeEvent<HTMLInputElement>) => void;
+  stockFilter: string;
+  handleStockSelect: (e: ChangeEvent<HTMLSelectElement>) => void;
+}) => {
   return (
     <form className="flex flex-col">
       <input
@@ -14,10 +20,10 @@ const ProductSearchInput = () => {
         name="text"
         value={search}
         placeholder="Search products..."
-        onChange={(e) => setSearch(e.target.value)}
+        onChange={handleSearch}
       />
       <select
-        onChange={(e) => setStockFilter(e.target.value)}
+        onChange={handleStockSelect}
         value={stockFilter}
         className="px-4 py-1 border-1 border-gray-300 rounded-2xl self-end"
       >

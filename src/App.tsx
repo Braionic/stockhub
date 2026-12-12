@@ -1,56 +1,43 @@
 import Navbar from "./component/Navbar";
 import ProductCard from "./component/ProductCard";
 
-import StatCard, { type StatProps } from "./component/StatCard";
+
 
 import {
-  Wallet,
-  ShoppingCart,
-  Package,
-  Users,
   Plus,
   PlusIcon,
 } from "lucide-react";
 
-import { products } from "./utils/data";
+import { products, stats } from "./utils/data";
 import ProductSearchInput from "./component/ProductSearchInput";
+import StatCard from "./component/StatCard";
+import { useMemo, useState, type ChangeEvent } from "react";
+import { calculateStock } from "./utils/helperFunction";
 
 
-const stats: StatProps[] = [
-  {
-    id: 1,
-    title: "Total Revenue",
-    value: "₦2,450,000",
-    percentage: "+12.5%",
-    icon: Wallet,
-    color: "green",
-  },
-  {
-    id: 2,
-    title: "Total Orders",
-    value: "1,284",
-    percentage: "+8.2%",
-    icon: ShoppingCart,
-    color: "blue",
-  },
-  {
-    id: 3,
-    title: "Total Products",
-    value: "356",
-    percentage: "+4.3%",
-    icon: Package,
-    color: "purple",
-  },
-  {
-    id: 4,
-    title: "Total Customers",
-    value: "892",
-    percentage: "+10.4%",
-    icon: Users,
-    color: "amber",
-  },
-];
+
 const App = () => {
+  const [search, setSearch] = useState("");
+
+  const [stockFilter, setStockFilter] = useState("all");
+
+  const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
+    setSearch(e.target.value);
+  };
+
+  const handleStockSelect = (e: ChangeEvent<HTMLSelectElement>) => {
+    setStockFilter(e.target.value);
+  };
+   
+  const filteredProductat = useMemo(() => {
+    return products.filter((product) => {
+      const searchFilter = product.name.toLowerCase().includes(search)
+      const filteredStock = stockFilter === "all" || stockFilter === calculateStock(product.stock)
+
+      return searchFilter && filteredStock;
+  })
+  }, [search, stockFilter])
+  
   return (
     <div className="min-h-screen bg-gray-100">
       <Navbar />
@@ -86,9 +73,14 @@ const App = () => {
         </button>
         <h2 className="text-2xl font-semibold mt-6">Products</h2>
         <p className="text-sm my-2">Manage your product inventory.</p>
-        <ProductSearchInput/>
+        <ProductSearchInput
+          handleStockSelect={handleStockSelect}
+          stockFilter={stockFilter}
+          handleSearch={handleSearch}
+          search={search}
+        />
         <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
-          {products.map((val) => (
+          {filteredProductat.map((val) => (
             <ProductCard key={val.id} {...val} />
           ))}
         </div>

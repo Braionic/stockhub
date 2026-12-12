@@ -1,3 +1,6 @@
+import { Package, ShoppingCart, Users, Wallet } from "lucide-react";
+import type { StatProps } from "../component/StatCard";
+
 export interface Product {
   id: number;
   name: string;
@@ -7,6 +10,44 @@ export interface Product {
   image: string;
   stock: number;
 }
+
+
+
+export const stats: StatProps[] = [
+  {
+    id: 1,
+    title: "Total Revenue",
+    value: "₦2,450,000",
+    percentage: "+12.5%",
+    icon: Wallet,
+    color: "green",
+  },
+  {
+    id: 2,
+    title: "Total Orders",
+    value: "1,284",
+    percentage: "+8.2%",
+    icon: ShoppingCart,
+    color: "blue",
+  },
+  {
+    id: 3,
+    title: "Total Products",
+    value: "356",
+    percentage: "+4.3%",
+    icon: Package,
+    color: "purple",
+  },
+  {
+    id: 4,
+    title: "Total Customers",
+    value: "892",
+    percentage: "+10.4%",
+    icon: Users,
+    color: "amber",
+  },
+];
+
 
 export const products: Product[] = [
   {
@@ -47,7 +88,7 @@ export const products: Product[] = [
 
 export const stockOptions = [
   { label: "All stock", value: "all" },
-  { label: "In stock", value: "in-stock" },
-  { label: "Low stock", value: "low-stock" },
-  { label: "Out of stock", value: "out-of-stock" },
+  { label: "In stock", value: "In-stock" },
+  { label: "Low stock", value: "Low-stock" },
+  { label: "Out of stock", value: "Out-of-stock" },
 ];
