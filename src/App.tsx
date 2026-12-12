@@ -28,15 +28,18 @@ const App = () => {
   const handleStockSelect = (e: ChangeEvent<HTMLSelectElement>) => {
     setStockFilter(e.target.value);
   };
-   
+   const refinedProductString = search.trim().toLowerCase()
   const filteredProductat = useMemo(() => {
     return products.filter((product) => {
-      const searchFilter = product.name.toLowerCase().includes(search)
-      const filteredStock = stockFilter === "all" || stockFilter === calculateStock(product.stock)
+      const searchFilter = product.name
+        .toLowerCase()
+        .includes(refinedProductString);
+      const filteredStock =
+        stockFilter === "all" || stockFilter === calculateStock(product.stock);
 
       return searchFilter && filteredStock;
-  })
-  }, [search, stockFilter])
+    });
+  }, [refinedProductString, stockFilter]);
   
   return (
     <div className="min-h-screen bg-gray-100">
