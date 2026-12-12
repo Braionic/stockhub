@@ -44,3 +44,10 @@ export const products: Product[] = [
     stock: 15,
   },
 ];
+
+export const stockOptions = [
+  { label: "All stock", value: "all" },
+  { label: "In stock", value: "in-stock" },
+  { label: "Low stock", value: "low-stock" },
+  { label: "Out of stock", value: "out-of-stock" },
+];

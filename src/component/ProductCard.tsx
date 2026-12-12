@@ -48,7 +48,7 @@ const ProductCard = ({
         {/* card footer*/}
         <div className="flex items-center justify-between border-t border-t-gray-200 mt-auto py-3">
           <p className="text-sm text-gray-400">
-            {stock ? `${stock} units left` : ``}
+            {`${stock} units left`}
           </p>
           <button className="text-gray-500" aria-label={name}>
             <Ellipsis />

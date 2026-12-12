@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { products } from "./utils/data";
+import ProductSearchInput from "./component/ProductSearchInput";
 
 
 const stats: StatProps[] = [
@@ -84,6 +85,8 @@ const App = () => {
           <Plus size={30} />
         </button>
         <h2 className="text-2xl font-semibold mt-6">Products</h2>
+        <p className="text-sm my-2">Manage your product inventory.</p>
+        <ProductSearchInput/>
         <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
           {products.map((val) => (
             <ProductCard key={val.id} {...val} />
