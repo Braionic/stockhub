@@ -20,7 +20,13 @@ const App = () => {
   const [search, setSearch] = useState("");
 
   const [stockFilter, setStockFilter] = useState("all");
+    const [activeProductId, setActiveProductId] = useState<number | null>(null);
 
+  
+  
+    const handleProductOptionClick = (id: number) => {
+      setActiveProductId((prev) => (prev === id ? null : id));
+    };
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
   };
@@ -84,7 +90,12 @@ const App = () => {
         />
         <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
           {filteredProductat.map((val) => (
-            <ProductCard key={val.id} {...val} />
+            <ProductCard
+              key={val.id}
+              {...val}
+              isOpen={activeProductId === val.id}
+              handleProductOptionClick={handleProductOptionClick}
+            />
           ))}
         </div>
       </main>

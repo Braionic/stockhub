@@ -9,6 +9,8 @@ export interface Product {
   oldPrice?: number;
   image: string;
   stock: number;
+  handleProductOptionClick?: (id: number) => void;
+  isOpen?: boolean;
 }
 
 

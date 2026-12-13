@@ -1,7 +1,8 @@
 import { Ellipsis } from "lucide-react";
-import React from "react";
+
 import type { Product } from "../utils/data";
 import { calculateStock, formatPrice } from "../utils/helperFunction";
+import DropedownAction from "./DropedownAction";
 
 const ProductCard = ({
   name,
@@ -10,6 +11,9 @@ const ProductCard = ({
   stock,
   oldPrice,
   image,
+  id,
+  isOpen,
+  handleProductOptionClick,
 }: Product) => {
   const stockStyling = {
     "Out-of-stock": {
@@ -27,8 +31,14 @@ const ProductCard = ({
   };
 
   return (
-    <div className="flex flex-col w-full  rounded-xl border bg-white border-gray-200 shadow-sm overflow-hidden">
-      <img src={image} alt={name} className="w-full object-cover aspect-4/3" />
+    <div className="flex flex-col w-full  rounded-xl border bg-white border-gray-200 shadow-sm">
+      <div className="overflow-hidden rounded-t-xl">
+        <img
+          src={image}
+          alt={name}
+          className="w-full object-cover aspect-4/3"
+        />
+      </div>
       <div className="flex flex-1 flex-col p-3 bg-white border-t border-gray-200">
         <span
           className={`inline-block self-start mt-2 rounded-lg p-1 text-xs ${stockStyling[calculateStock(stock)].className}`}
@@ -46,13 +56,20 @@ const ProductCard = ({
           )}
         </div>
         {/* card footer*/}
-        <div className="flex items-center justify-between border-t border-t-gray-200 mt-auto py-3">
-          <p className="text-sm text-gray-400">
-            {`${stock} units left`}
-          </p>
-          <button className="text-gray-500" aria-label={name}>
+        <div className="flex items-center justify-between border-t border-t-gray-200 mt-auto py-3 relative">
+          <p className="text-sm text-gray-400">{`${stock} units left`}</p>
+          <button
+            className="text-gray-500"
+            aria-label={name}
+            onClick={() => handleProductOptionClick?.(id)}
+          >
             <Ellipsis />
           </button>
+          {isOpen && (
+            <div className="absolute top-full right-0">
+              <DropedownAction />
+            </div>
+          )}
         </div>
       </div>
     </div>
