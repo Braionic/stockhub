@@ -1,32 +1,25 @@
 import Navbar from "./component/Navbar";
 import ProductCard from "./component/ProductCard";
 
+import { Plus, PlusIcon } from "lucide-react";
 
-
-import {
-  Plus,
-  PlusIcon,
-} from "lucide-react";
-
-import { products, stats } from "./utils/data";
+import { products, stats, type StockFilter } from "./utils/data";
 import ProductSearchInput from "./component/ProductSearchInput";
 import StatCard from "./component/StatCard";
 import { useMemo, useState, type ChangeEvent } from "react";
 import { calculateStock } from "./utils/helperFunction";
 import EmptyState from "./component/EmptyState";
 
-
-
 const App = () => {
   const [search, setSearch] = useState("");
 
-  const [stockFilter, setStockFilter] = useState("all");
+  const [stockFilter, setStockFilter] = useState<StockFilter>("all");
   const [activeProductId, setActiveProductId] = useState<number | null>(null);
 
   const handleProductOptionClick = (id: number) => {
-      setActiveProductId((prev) => (prev === id ? null : id));
-    };
-  
+    setActiveProductId((prev) => (prev === id ? null : id));
+  };
+
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
   };
@@ -35,33 +28,36 @@ const App = () => {
     setSearch("");
   };
 
-
-  {/* stock filter dropdown element */}
+  {
+    /* stock filter dropdown element */
+  }
   const handleStockSelect = (e: ChangeEvent<HTMLSelectElement>) => {
-    setStockFilter(e.target.value);
+    setStockFilter(e.target.value as StockFilter);
   };
 
-  {/* strip search string of start and end spaces */ }
-  const refinedProductString = search.trim().toLowerCase()
-   
-  {/* filtered product */}
-  const filteredProduct = useMemo(() => {
+  {
+    /* strip search string of start and end spaces */
+  }
+  const searchTerm = search.trim().toLowerCase();
+
+  {
+    /* filtered product */
+  }
+  const filteredProducts = useMemo(() => {
     return products.filter((product) => {
-      const searchFilter = product.name
-        .toLowerCase()
-        .includes(refinedProductString);
+      const searchFilter = product.name.toLowerCase().includes(searchTerm);
       const filteredStock =
         stockFilter === "all" || stockFilter === calculateStock(product.stock);
 
       return searchFilter && filteredStock;
     });
-  }, [refinedProductString, stockFilter]);
-  
+  }, [searchTerm, stockFilter]);
+
   const resetProductFilter = () => {
-    setActiveProductId(null)
-    setSearch("")
-    setStockFilter("all")
-  }
+    setActiveProductId(null);
+    setSearch("");
+    setStockFilter("all");
+  };
   return (
     <div className="min-h-screen bg-gray-100">
       <Navbar />
@@ -74,7 +70,7 @@ const App = () => {
             </p>
           </div>
           <button
-            className="bg-green-600 flex items-center justify-center rounded-lg text-white p-2 w-full md:w-auto cursor-pointer hover:bg-green-500 disabled:bg-gray-400 disabled:text-gray-300 active:transition-transform active:scale-95"
+            className="bg-green-600 flex items-center justify-center rounded-lg text-white p-2 w-full md:w-auto cursor-pointer hover:bg-green-500 disabled:bg-gray-400 disabled:text-gray-300 transition-transform duration-150 active:scale-95"
             onClick={() => window.alert("hello Ize")}
           >
             <PlusIcon /> Add Product
@@ -106,12 +102,12 @@ const App = () => {
           clearSearch={clearSearch}
         />
         <p className="text-green-700 text-sm">
-          showsing {filteredProduct.length} of {products.length} products
+          showing {filteredProducts.length} of {products.length} products
         </p>
 
-        {filteredProduct.length > 0 ? (
+        {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
-            {filteredProduct.map((val) => (
+            {filteredProducts.map((val) => (
               <ProductCard
                 key={val.id}
                 {...val}

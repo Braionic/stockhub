@@ -15,9 +15,7 @@ const ProductCard = ({
   isOpen,
   handleProductOptionClick,
 }: ProductCardProps) => {
-
-
-  const status = stockStyling[calculateStock(stock)]
+  const status = stockStyling[calculateStock(stock)];
   return (
     <div className="group flex flex-col w-full  rounded-xl border bg-white border-gray-200 shadow-sm">
       <div className="overflow-hidden rounded-t-xl">
@@ -33,7 +31,9 @@ const ProductCard = ({
         >
           {status.label}
         </span>
-        <h2 className="font-semibold text-lg mt-3 line-clamp-2 group-hover:text-gray-500">{name}</h2>
+        <h2 className="font-semibold text-lg mt-3 line-clamp-2 group-hover:text-gray-500">
+          {name}
+        </h2>
         <p className="text-xs text-gray-400 mt-2">{category}</p>
         <div className="flex items-center justify-start gap-3 mt-2">
           <p className="font-semibold">{formatPrice(price)}</p>
@@ -45,23 +45,23 @@ const ProductCard = ({
         </div>
         {/* card footer*/}
         <div className="mt-auto pt-4">
-        <div className="flex items-center justify-between border-t border-t-gray-200 pt-3 relative">
-          <p className="text-sm text-gray-400">{`${stock} units left`}</p>
-          <button
-            className="text-gray-500 rounded-md cursor-pointer focus:outline-none p-1.5 focus-visible:ring-2 focus-visible:ring-green-500 hover:bg-gray-100"
-            aria-label={`Actions for ${name}`}
-            aria-expanded={isOpen}
-            onClick={() => handleProductOptionClick?.(id)}
-          >
-            <Ellipsis />
-          </button>
-          {isOpen && (
-            <div className={`absolute top-full right-0 z-30 w-44 mt-2`}>
-              <DropedownAction />
-            </div>
-          )}
+          <div className="flex items-center justify-between border-t border-t-gray-200 pt-3 relative">
+            <p className="text-sm text-gray-400">{`${stock} units left`}</p>
+            <button
+              className="text-gray-500 rounded-md cursor-pointer focus:outline-none p-1.5 focus-visible:ring-2 focus-visible:ring-green-500 hover:bg-gray-100"
+              aria-label={`Actions for ${name}`}
+              aria-expanded={isOpen}
+              onClick={() => handleProductOptionClick(id)}
+            >
+              <Ellipsis />
+            </button>
+            {isOpen && (
+              <div className={`absolute top-full right-0 z-30 w-44 mt-2`}>
+                <DropedownAction />
+              </div>
+            )}
           </div>
-          </div>
+        </div>
       </div>
     </div>
   );

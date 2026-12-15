@@ -91,13 +91,20 @@ export interface ProductCardProps extends Product {
   handleProductOptionClick: (id:number)=> void
 }
 
-export const stockOptions = [
+
+export type StockStatus = "In-stock" | "Low-stock" | "Out-of-stock";
+
+export type StockFilter = "all" | StockStatus;
+
+export const stockOptions: {
+  label: string;
+  value: StockFilter;
+}[] = [
   { label: "All stock", value: "all" },
   { label: "In stock", value: "In-stock" },
   { label: "Low stock", value: "Low-stock" },
   { label: "Out of stock", value: "Out-of-stock" },
 ];
-
 
   export const stockStyling = {
     "Out-of-stock": {

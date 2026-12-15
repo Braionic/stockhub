@@ -10,7 +10,7 @@ const EmptyState = ({ resetProductFilter }: EmptyStateProps) => {
       <div className='size-16 rounded-full bg-gray-300 flex items-center justify-center'>
         <PackageSearch className='size-8' color='black' />
       </div>
-      <h2 className="text-xl font-medium">No product found</h2>
+      <h2 className="text-xl font-medium">No products found</h2>
       <p className="text-sm text-gray-500 max-w-sm">
         Try a different search term or adjust your stock filter
       </p>
