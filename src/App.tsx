@@ -22,20 +22,23 @@ const App = () => {
   const [stockFilter, setStockFilter] = useState("all");
     const [activeProductId, setActiveProductId] = useState<number | null>(null);
 
-  
-  
     const handleProductOptionClick = (id: number) => {
       setActiveProductId((prev) => (prev === id ? null : id));
     };
+  
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
   };
 
+  const clearSearch = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    setSearch("");
+  };
   const handleStockSelect = (e: ChangeEvent<HTMLSelectElement>) => {
     setStockFilter(e.target.value);
   };
    const refinedProductString = search.trim().toLowerCase()
-  const filteredProductat = useMemo(() => {
+  const filteredProduct = useMemo(() => {
     return products.filter((product) => {
       const searchFilter = product.name
         .toLowerCase()
@@ -65,6 +68,7 @@ const App = () => {
             <PlusIcon /> Add Product
           </button>
         </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
           {stats.map((stat) => (
             <StatCard
@@ -87,9 +91,13 @@ const App = () => {
           stockFilter={stockFilter}
           handleSearch={handleSearch}
           search={search}
+          clearSearch={clearSearch}
         />
+        <p className="text-green-700 text-sm">
+          showsing {filteredProduct.length} of {products.length} products
+        </p>
         <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
-          {filteredProductat.map((val) => (
+          {filteredProduct.map((val) => (
             <ProductCard
               key={val.id}
               {...val}

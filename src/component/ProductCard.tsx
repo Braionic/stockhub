@@ -36,7 +36,7 @@ const ProductCard = ({
         <img
           src={image}
           alt={name}
-          className="w-full object-cover aspect-4/3 transition-transform group-hover:scale-110 duration-300"
+          className="w-full object-cover aspect-4/3 transition-transform group-hover:scale-110 duration-300 group-active:scale-102"
         />
       </div>
       <div className="flex flex-1 flex-col p-3 bg-white border-t border-gray-200">
@@ -45,7 +45,7 @@ const ProductCard = ({
         >
           {stockStyling[calculateStock(stock)].label}
         </span>
-        <h2 className="font-semibold text-lg mt-3 line-clamp-2">{name}</h2>
+        <h2 className="font-semibold text-lg mt-3 line-clamp-2 group-hover:text-gray-500">{name}</h2>
         <p className="text-xs text-gray-400 mt-2">{category}</p>
         <div className="flex items-center justify-start gap-3 mt-2">
           <p className="font-semibold">{formatPrice(price)}</p>
