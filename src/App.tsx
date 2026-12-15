@@ -13,6 +13,7 @@ import ProductSearchInput from "./component/ProductSearchInput";
 import StatCard from "./component/StatCard";
 import { useMemo, useState, type ChangeEvent } from "react";
 import { calculateStock } from "./utils/helperFunction";
+import EmptyState from "./component/EmptyState";
 
 
 
@@ -20,9 +21,9 @@ const App = () => {
   const [search, setSearch] = useState("");
 
   const [stockFilter, setStockFilter] = useState("all");
-    const [activeProductId, setActiveProductId] = useState<number | null>(null);
+  const [activeProductId, setActiveProductId] = useState<number | null>(null);
 
-    const handleProductOptionClick = (id: number) => {
+  const handleProductOptionClick = (id: number) => {
       setActiveProductId((prev) => (prev === id ? null : id));
     };
   
@@ -33,10 +34,17 @@ const App = () => {
   const clearSearch = () => {
     setSearch("");
   };
+
+
+  {/* stock filter dropdown element */}
   const handleStockSelect = (e: ChangeEvent<HTMLSelectElement>) => {
     setStockFilter(e.target.value);
   };
-   const refinedProductString = search.trim().toLowerCase()
+
+  {/* strip search string of start and end spaces */ }
+  const refinedProductString = search.trim().toLowerCase()
+   
+  {/* filtered product */}
   const filteredProduct = useMemo(() => {
     return products.filter((product) => {
       const searchFilter = product.name
@@ -49,6 +57,11 @@ const App = () => {
     });
   }, [refinedProductString, stockFilter]);
   
+  const resetProductFilter = () => {
+    setActiveProductId(null)
+    setSearch("")
+    setStockFilter("all")
+  }
   return (
     <div className="min-h-screen bg-gray-100">
       <Navbar />
@@ -95,16 +108,21 @@ const App = () => {
         <p className="text-green-700 text-sm">
           showsing {filteredProduct.length} of {products.length} products
         </p>
-        <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
-          {filteredProduct.map((val) => (
-            <ProductCard
-              key={val.id}
-              {...val}
-              isOpen={activeProductId === val.id}
-              handleProductOptionClick={handleProductOptionClick}
-            />
-          ))}
-        </div>
+
+        {filteredProduct.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
+            {filteredProduct.map((val) => (
+              <ProductCard
+                key={val.id}
+                {...val}
+                isOpen={activeProductId === val.id}
+                handleProductOptionClick={handleProductOptionClick}
+              />
+            ))}
+          </div>
+        ) : (
+          <EmptyState resetProductFilter={resetProductFilter} />
+        )}
       </main>
     </div>
   );

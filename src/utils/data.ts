@@ -1,4 +1,4 @@
-import { Package, ShoppingCart, Users, Wallet } from "lucide-react";
+import { Eye, Package, PackagePlus, Pencil, ShoppingCart, Trash2, Users, Wallet } from "lucide-react";
 import type { StatProps } from "../component/StatCard";
 
 export interface Product {
@@ -88,7 +88,7 @@ export const products: Product[] = [
 
 export interface ProductCardProps extends Product {
  isOpen: boolean
-  handleProductOptionClick: (e:number)=> void
+  handleProductOptionClick: (id:number)=> void
 }
 
 export const stockOptions = [
@@ -113,3 +113,27 @@ export const stockOptions = [
       label: "In-stock",
     },
   };
+
+
+export const dropdownListActions = [
+  {
+    id: "view",
+    label: "View details",
+    icon: Eye,
+  },
+  {
+    id: "edit",
+    label: "Edit product",
+    icon: Pencil,
+  },
+  {
+    id: "stock",
+    label: "Update stock",
+    icon: PackagePlus,
+  },
+  {
+    id: "delete",
+    label: "Delete product",
+    icon: Trash2,
+  },
+];
