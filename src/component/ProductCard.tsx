@@ -1,8 +1,8 @@
 import { Ellipsis } from "lucide-react";
 
-import type { Product } from "../utils/data";
+import { stockStyling, type ProductCardProps } from "../utils/data";
 import { calculateStock, formatPrice } from "../utils/helperFunction";
-import DropedownAction from "./DropedownAction";
+import DropedownAction from "./DropdownAction";
 
 const ProductCard = ({
   name,
@@ -14,22 +14,10 @@ const ProductCard = ({
   id,
   isOpen,
   handleProductOptionClick,
-}: Product) => {
-  const stockStyling = {
-    "Out-of-stock": {
-      className: "bg-red-200 text-red-700",
-      label: "Out-of-stock",
-    },
-    "Low-stock": {
-      className: "bg-amber-200 text-amber-700",
-      label: "Low-stock",
-    },
-    "In-stock": {
-      className: "bg-green-200 text-green-700 ",
-      label: "In-stock",
-    },
-  };
+}: ProductCardProps) => {
 
+
+  const status = stockStyling[calculateStock(stock)]
   return (
     <div className="group flex flex-col w-full  rounded-xl border bg-white border-gray-200 shadow-sm">
       <div className="overflow-hidden rounded-t-xl">
@@ -41,9 +29,9 @@ const ProductCard = ({
       </div>
       <div className="flex flex-1 flex-col p-3 bg-white border-t border-gray-200">
         <span
-          className={`inline-block self-start mt-2 rounded-lg p-1 text-xs ${stockStyling[calculateStock(stock)].className}`}
+          className={`inline-block self-start mt-2 rounded-lg p-1 text-xs ${status.className}`}
         >
-          {stockStyling[calculateStock(stock)].label}
+          {status.label}
         </span>
         <h2 className="font-semibold text-lg mt-3 line-clamp-2 group-hover:text-gray-500">{name}</h2>
         <p className="text-xs text-gray-400 mt-2">{category}</p>
@@ -56,21 +44,24 @@ const ProductCard = ({
           )}
         </div>
         {/* card footer*/}
-        <div className="flex items-center justify-between border-t border-t-gray-200 mt-auto py-3 relative">
+        <div className="mt-auto pt-4">
+        <div className="flex items-center justify-between border-t border-t-gray-200 pt-3 relative">
           <p className="text-sm text-gray-400">{`${stock} units left`}</p>
           <button
-            className="text-gray-500 cursor-pointer"
-            aria-label={name}
+            className="text-gray-500 rounded-md cursor-pointer focus:outline-none p-1.5 focus-visible:ring-2 focus-visible:ring-green-500 hover:bg-gray-100"
+            aria-label={`Actions for ${name}`}
+            aria-expanded={isOpen}
             onClick={() => handleProductOptionClick?.(id)}
           >
             <Ellipsis />
           </button>
           {isOpen && (
-            <div className={`absolute top-full right-0 `}>
+            <div className={`absolute top-full right-0 z-30 w-44 mt-2`}>
               <DropedownAction />
             </div>
           )}
-        </div>
+          </div>
+          </div>
       </div>
     </div>
   );

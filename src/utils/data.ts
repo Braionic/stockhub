@@ -9,8 +9,6 @@ export interface Product {
   oldPrice?: number;
   image: string;
   stock: number;
-  handleProductOptionClick?: (id: number) => void;
-  isOpen?: boolean;
 }
 
 
@@ -88,9 +86,30 @@ export const products: Product[] = [
   },
 ];
 
+export interface ProductCardProps extends Product {
+ isOpen: boolean
+  handleProductOptionClick: (e:number)=> void
+}
+
 export const stockOptions = [
   { label: "All stock", value: "all" },
   { label: "In stock", value: "In-stock" },
   { label: "Low stock", value: "Low-stock" },
   { label: "Out of stock", value: "Out-of-stock" },
 ];
+
+
+  export const stockStyling = {
+    "Out-of-stock": {
+      className: "bg-red-200 text-red-700",
+      label: "Out-of-stock",
+    },
+    "Low-stock": {
+      className: "bg-amber-200 text-amber-700",
+      label: "Low-stock",
+    },
+    "In-stock": {
+      className: "bg-green-200 text-green-700 ",
+      label: "In-stock",
+    },
+  };

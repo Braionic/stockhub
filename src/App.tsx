@@ -30,8 +30,7 @@ const App = () => {
     setSearch(e.target.value);
   };
 
-  const clearSearch = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
+  const clearSearch = () => {
     setSearch("");
   };
   const handleStockSelect = (e: ChangeEvent<HTMLSelectElement>) => {
@@ -62,7 +61,7 @@ const App = () => {
             </p>
           </div>
           <button
-            className="bg-green-600 flex items-center justify-center rounded-lg text-white p-2 w-full md:w-auto"
+            className="bg-green-600 flex items-center justify-center rounded-lg text-white p-2 w-full md:w-auto cursor-pointer hover:bg-green-500 disabled:bg-gray-400 disabled:text-gray-300 active:transition-transform active:scale-95"
             onClick={() => window.alert("hello Ize")}
           >
             <PlusIcon /> Add Product
