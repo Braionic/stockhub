@@ -22,7 +22,7 @@ const ProductSearchInput = ({
       <div className="relative flex-1">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400" />
         <input
-          className="py-2 px-10 w-full text-sm border-1 border-gray-300 outline-none focus:ring-2 focus:ring-green-500 rounded-2xl"
+          className="py-2 px-10 w-full text-base md:text-sm border-1 border-gray-300 outline-none focus:ring-2 focus:ring-green-500 rounded-2xl"
           type="search"
           name="text"
           aria-label="Search products"
